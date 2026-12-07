@@ -196,3 +196,22 @@ review_log statuses, one root cause → several flags, link caveat) and ends wit
 at in CVAT, usual fix) for the rules present. Every rule in `RULES` has help text (unit test). Rendered from
 `demo rehearse --mode offline` and checked in headless Chrome; samples in `examples/demo_offline/report_*.html`.
 Tests: 81 passed, 1 skipped; demo rehearse offline PASS.
+
+## Kiểm tra cục bộ khi đọc gói G01 (2026-12-07)
+
+| Kiểm tra | Kết quả |
+|---|---|
+| Gói `day21-g01-package.zip` | Đọc danh sách tệp trực tiếp từ ZIP. SHA-256 của 3 video khớp manifest, đủ 12 ảnh được liệt kê trong frame map. |
+| `python -m dms_lab preflight --cvat off` | 15 kiểm tra, 2 FAIL do thiếu `requests` và `defusedxml`. Cảnh báo thiếu `cv2`, `ffmpeg`, `ffprobe` và manifest tại thư mục làm việc. |
+| `python -m pytest -q` | Dừng khi thu thập test vì thiếu `requests`, `defusedxml` và `cv2`. |
+| `python -m dms_lab demo rehearse --mode offline` | Dừng khi import `requests`. |
+
+Môi trường kiểm tra dùng Python 3.12.10. Gói G01 được đọc tại chỗ và CVAT được bỏ qua trong lượt kiểm tra này.
+
+## Kiểm tra sau khi giải nén phần mô phỏng của G01 (2026-12-07)
+
+- Đã đối chiếu SHA-256 của 17 tệp trong `data/` với ZIP gốc, gồm 3 video, 9 ảnh mô phỏng, 3 manifest và 2 tài liệu. Git bỏ qua `data/`.
+- `python -m dms_lab preflight --cvat off` đọc được manifest và kiểm tra thời lượng của cả 3 clip. Tổng cộng 24 kiểm tra, 5 FAIL do thiếu `requests`, `defusedxml` và 3 ảnh LaPa được giữ ngoài repo theo mục 2 của `AGENTS.md`.
+- `python -m pytest -q` dừng khi thu thập test vì thiếu `requests`, `defusedxml` và `cv2`. `python -m dms_lab demo rehearse --mode offline` dừng khi import `requests`.
+
+Chạy lại hai lệnh trên sau khi thêm `PHAN_CONG_G01.md` (2026-12-07) và gặp cùng lỗi thiếu thư viện.

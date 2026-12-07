@@ -215,3 +215,35 @@ Môi trường kiểm tra dùng Python 3.12.10. Gói G01 được đọc tại c
 - `python -m pytest -q` dừng khi thu thập test vì thiếu `requests`, `defusedxml` và `cv2`. `python -m dms_lab demo rehearse --mode offline` dừng khi import `requests`.
 
 Chạy lại hai lệnh trên sau khi thêm `PHAN_CONG_G01.md` (2026-12-07) và gặp cùng lỗi thiếu thư viện.
+
+## Thiết lập môi trường chuẩn G01 & Kiểm thử đầy đủ trên Windows PowerShell (2026-12-07)
+
+Chạy trên máy của **Hòa** (Windows PowerShell, Python 3.11.9 trong `.venv`, `FFmpeg`/`FFprobe 9.1`), đã giải nén đầy đủ gói `day21-g01-package.zip` vào `data/` (được Git bỏ qua) và cấu hình Git local với email `noreply`.
+
+| Lệnh kiểm tra | Kết quả |
+|---|---|
+| `python -m dms_lab prepare --manifest data/manifests/clips.csv --out data/prepared --seed 21` | `g01-c1`, `g01-c2`, `g01-c3` đều đạt `480 frames cfr=True`, `anchors=3`, `manifest_errors=[]`. |
+| `python -m dms_lab preflight --config config/lab.yaml --cvat off` | `24 checks, 0 FAIL, 0 WARN` (đủ cả 3 clip và 3 ảnh thật LaPa `g01-c1r..c3r`). |
+| `python -m pytest -q` | `84 passed, 1 skipped` (`DMS_LIVE` chưa bật vì CVAT server không chạy trên máy này). |
+| `python -m dms_lab demo rehearse --mode offline` | `PASS` (offline fixture `flags 4 -> 2`, quyết định `before=Rework (batch)` → `after=Release`). |
+| `normalize` + `check` trên `fixtures/public/clean` và `corrupt` | `clean`: `0 flags`; `corrupt`: `8 flags (blocker 0, error 5, review 3)` khớp `expected.json`. |
+| `python -m dms_lab qc --form-template qc/qc_form.csv --manifest data/manifests` | Sinh `qc/qc_form.csv` (54 dòng: A1–B7 cho 3 video + A6–A8 cho 3 ảnh LaPa). |
+| `python -m pytest submission/bonus/tests -q` | `18 passed` (Bonus A Geometry + Bonus C Eye Signal). |
+| `python submission/bonus/run_experiments.py` | Bonus A: 16 ca (`TP=8, FP=0, FN=0, TN=8`, F1 `1.000`); Bonus C: 13 ca (`TP=6, FP=0, FN=0, TN=7`, F1 `1.000`); `0` cờ trên `fixtures/public/{clean,corrupt}` và `demo/offline/{before,after}`. |
+| `python -m dms_lab.student_extensions.run` trên `work/fx_clean` | `bonus_a_geometry: 0 flags`, `bonus_c_eye_signal: 0 flags`. |
+
+Chưa chạy `demo rehearse --mode live` và `preflight --cvat on` do CVAT server không bật trên máy chuẩn bị QC; thao tác tạo task và xuất ZIP trên CVAT do từng annotator thực hiện trên máy cục bộ tương ứng.
+
+## Hoàn tất gói nộp bài nhóm G01 (`6/6` ZIP before/after + `2/2` overlap, 2026-12-07)
+
+| Kiểm tra | Kết quả |
+|---|---|
+| Làm sạch PII 14 ZIP (`qc/g01_workflow.py sanitize-zips`) | `6` `before` + `6` `after` + `2` `overlap` hợp lệ, không media, đã gỡ `<owner>` username & email trong 4 ZIP `c3`. |
+| `normalize` + `check` lượt `before` (`6/6` ZIP) | `states=1440, events=5, landmarks=600, faces=12, issues=0`; `8` flags (`0 blocker, 1 error, 7 review`). |
+| `normalize` + `check` lượt `after` (`6/6` ZIP) | `states=1440, events=4, landmarks=600, faces=12, issues=0`; `2` flags (`0 blocker, 0 error, 2 review`: `EVENT_DURATION-af1e991e14`, `VISIBILITY_MIN-bac52473f4`). |
+| `compare --intersect` (`work/after` vs `work/overlap`) | Events `TP=2, F1=1.0, boundary_violations=0`; States `frames=480, frame_error_rate=0.01875`; Landmarks `148/150` trong ±5 px, `NME=0.00777`. |
+| `python -m dms_lab qc --input qc/qc_input_after.yaml --before qc/qc_input_before.yaml` | `before`: `Rework (batch)` (`B_events` 20%); `after`: `Release` (`0%` ở cả 3 tầng tách riêng). |
+| Bonus A & C trên `submission/normalized` | `bonus_a_geometry: 0 flags`, `bonus_c_eye_signal: 0 flags`. |
+| `qc/g01_workflow.py verify-submission --root submission` | `PASS` (đủ cấu trúc `SUBMISSION.md`, ≥ 3 flag trong `review_log.csv`, 0 media/PII). |
+| Tái lập trực tiếp từ `submission/exports/after` + `submission/manifest` | `normalize`/`check` khớp hoàn toàn `submission/qc/after/summary.json`. |
+| Kiểm định nền sau chỉnh sửa cuối (`preflight --cvat off`, `pytest -q`, `demo rehearse --mode offline`, `pytest submission/bonus/tests -q`) | `preflight`: `24 checks, 0 FAIL, 0 WARN`; `pytest`: `84 passed, 1 skipped`; `rehearse offline`: `PASS`; `bonus tests`: `18 passed`. |

@@ -1,0 +1,55 @@
+layer,item_id,clip_id,sample_id,result,issue_id,evidence,reviewer,reviewed_at,version
+A,A1,g01-c1,all,pass,,"Checked on exports/after (g01-c1): state values valid (enum, one state per group per frame) — 0 issues",Hoa,2026-12-07,68483fe04394
+A,A2,g01-c1,all,pass,,Checked on exports/after (g01-c1): eye threshold open<20% / half 20-80% / closed>=80% — 0 issues,Hoa,2026-12-07,68483fe04394
+A,A3,g01-c1,all,pass,,Checked on exports/after (g01-c1): glasses / mask handled (no guessing under occlusion) — 0 issues,Hoa,2026-12-07,68483fe04394
+A,A4,g01-c1,all,pass,,Checked on exports/after (g01-c1): IR / modality recorded honestly (no gray-as-NIR) — 0 issues,Hoa,2026-12-07,68483fe04394
+A,A5,g01-c1,all,pass,,f140..147 asymmetric eye=unknown + review_reason=asymmetric + can_review=true; f468..479 partial_event + can_review=true,Hoa,2026-12-07,68483fe04394
+A,A6,g01-c1,all,pass,,Checked on exports/after (g01-c1): landmark group / 7 clusters / 50 IDs / visibility — 0 issues,Hoa,2026-12-07,68483fe04394
+A,A7,g01-c1,all,pass,,150/150 điểm trên 3 ảnh c1 đạt Bonus A (0 lỗi); c1 vs c1-r2 NME=0.00777 (148/150 trong ±5px),Hoa,2026-12-07,68483fe04394
+A,A8,g01-c1,all,pass,,Checked on exports/after (g01-c1): correct driver + data permission — 0 issues,Hoa,2026-12-07,68483fe04394
+B,B1,g01-c1,all,pass,,Checked on exports/after (g01-c1): event range inside clip — 0 issues,Hoa,2026-12-07,68483fe04394
+B,B2,g01-c1,all,pass,,2 event confirmed f18..33 (16f) và f278..293 (16f) đạt ngưỡng >=16f; yawn 29f (f331..359) giữ false đúng ngưỡng <30f,Hoa,2026-12-07,68483fe04394
+B,B3,g01-c1,all,pass,,"Checked on exports/after (g01-c1): event boundaries (start true, end+1 false) within 3 frames — 0 issues",Hoa,2026-12-07,68483fe04394
+B,B4,g01-c1,all,pass,,Checked on exports/after (g01-c1): missed / extra events — 0 issues,Hoa,2026-12-07,68483fe04394
+B,B5,g01-c1,all,pass,,Checked on exports/after (g01-c1): overlap / save state — 0 issues,Hoa,2026-12-07,68483fe04394
+B,B6,g01-c1,all,pass,EVENT_DURATION-af1e991e14,f140..147 asymmetric để eyes_closed_event=unknown (đã phân xử với c1-r2); f468..479 (12f) đặt partial_event -> pending (false_positive),Hoa,2026-12-07,68483fe04394
+B,B7,g01-c1,all,pass,,Checked on exports/after (g01-c1): events consistent with export + version — 0 issues,Hoa,2026-12-07,68483fe04394
+A,A6,g01-c1r,all,pass,,"face_uid=g01-c1r-drv, group=4; after đã sửa p4, p9 từ reason=none -> pose (6/6 occluded có reason=pose)",Hoa,2026-12-07,68483fe04394
+A,A7,g01-c1r,all,pass,,"Tâm face box (334.5,332.2) cách điểm chỉ định (336,348) = 15.8px; 0 cờ Bonus A",Hoa,2026-12-07,68483fe04394
+A,A8,g01-c1r,all,pass,,Checked on exports/after (g01-c1r): correct driver + data permission — 0 issues,Hoa,2026-12-07,68483fe04394
+A,A1,g01-c2,all,pass,,"Checked on exports/after (g01-c2): state values valid (enum, one state per group per frame) — 0 issues",Hoa,2026-12-07,68483fe04394
+A,A2,g01-c2,all,pass,,Checked on exports/after (g01-c2): eye threshold open<20% / half 20-80% / closed>=80% — 0 issues,Hoa,2026-12-07,68483fe04394
+A,A3,g01-c2,all,pass,,Checked on exports/after (g01-c2): glasses / mask handled (no guessing under occlusion) — 0 issues,Hoa,2026-12-07,68483fe04394
+A,A4,g01-c2,all,pass,,clips.csv ghi đúng modality=simulated_gray (không gọi là NIR),Hoa,2026-12-07,68483fe04394
+A,A5,g01-c2,all,pass,,f376..399 gaze=unknown + phone_event=unknown ghi review_reason=ambiguous_target + can_review=true,Hoa,2026-12-07,68483fe04394
+A,A6,g01-c2,all,pass,,Checked on exports/after (g01-c2): landmark group / 7 clusters / 50 IDs / visibility — 0 issues,Hoa,2026-12-07,68483fe04394
+A,A7,g01-c2,all,pass,,Checked on exports/after (g01-c2): landmark position / geometry — 0 issues,Hoa,2026-12-07,68483fe04394
+A,A8,g01-c2,all,pass,,Checked on exports/after (g01-c2): correct driver + data permission — 0 issues,Hoa,2026-12-07,68483fe04394
+B,B1,g01-c2,all,pass,,Checked on exports/after (g01-c2): event range inside clip — 0 issues,Hoa,2026-12-07,68483fe04394
+B,B2,g01-c2,all,pass,,gaze=phone f267..295 đúng 29f (<30f) nên phone_event=false chính xác,Hoa,2026-12-07,68483fe04394
+B,B3,g01-c2,all,pass,,"Checked on exports/after (g01-c2): event boundaries (start true, end+1 false) within 3 frames — 0 issues",Hoa,2026-12-07,68483fe04394
+B,B4,g01-c2,all,pass,,Checked on exports/after (g01-c2): missed / extra events — 0 issues,Hoa,2026-12-07,68483fe04394
+B,B5,g01-c2,all,pass,,Checked on exports/after (g01-c2): overlap / save state — 0 issues,Hoa,2026-12-07,68483fe04394
+B,B6,g01-c2,all,pass,,Track đặt outside f118..125 (8f) không kéo nhãn qua; unknown f376..399 tách biệt sạch,Hoa,2026-12-07,68483fe04394
+B,B7,g01-c2,all,pass,,Checked on exports/after (g01-c2): events consistent with export + version — 0 issues,Hoa,2026-12-07,68483fe04394
+A,A6,g01-c2r,all,pass,,34 visible + 16 outside với visibility_reason=sunglasses; 0 flag,Hoa,2026-12-07,68483fe04394
+A,A7,g01-c2r,all,pass,,"Tâm face box (264.6,259.6) khớp mặt mục tiêu (262,302) (cùng trục x); 0 cờ Bonus A",Hoa,2026-12-07,68483fe04394
+A,A8,g01-c2r,all,pass,,Checked on exports/after (g01-c2r): correct driver + data permission — 0 issues,Hoa,2026-12-07,68483fe04394
+A,A1,g01-c3,all,pass,,"Checked on exports/after (g01-c3): state values valid (enum, one state per group per frame) — 0 issues",Hoa,2026-12-07,68483fe04394
+A,A2,g01-c3,all,pass,,Checked on exports/after (g01-c3): eye threshold open<20% / half 20-80% / closed>=80% — 0 issues,Hoa,2026-12-07,68483fe04394
+A,A3,g01-c3,all,pass,,"Che miệng (f70..99, f349..381), mắt trái (f164..177), hai mắt/gaze (f217..246) đều đặt occluded/unknown không đoán bừa",Hoa,2026-12-07,68483fe04394
+A,A4,g01-c3,all,pass,,Checked on exports/after (g01-c3): IR / modality recorded honestly (no gray-as-NIR) — 0 issues,Hoa,2026-12-07,68483fe04394
+A,A5,g01-c3,all,pass,,Checked on exports/after (g01-c3): review flag + review_reason set where needed — 0 issues,Hoa,2026-12-07,68483fe04394
+A,A6,g01-c3,all,pass,OUTSIDE_REASON-00d54476b4;OUTSIDE_REASON-30e1423135;OUTSIDE_REASON-878705b284;VISIBILITY_MIN-bac52473f4,"Sau sửa: f00095 mask (20 out, 2 occ), f00170 mattrai 8 occluded+hand (review_ok), f00217 16 outside+sunglasses; 0 lỗi",Hoa,2026-12-07,68483fe04394
+A,A7,g01-c3,all,pass,,Checked on exports/after (g01-c3): landmark position / geometry — 0 issues,Hoa,2026-12-07,68483fe04394
+A,A8,g01-c3,all,pass,,Checked on exports/after (g01-c3): correct driver + data permission — 0 issues,Hoa,2026-12-07,68483fe04394
+B,B1,g01-c3,all,pass,,Checked on exports/after (g01-c3): event range inside clip — 0 issues,Hoa,2026-12-07,68483fe04394
+B,B2,g01-c3,all,pass,EVENT_DURATION-61211d4d34,yawn f282..311 đạt 30f (confirmed); eyes_closed f15..29 (15f < 16f) đã sửa false ở exports/after,Hoa,2026-12-07,68483fe04394
+B,B3,g01-c3,all,pass,EVENT_DURATION-61211d4d34,"yawn bắt đầu true tại f282, false tại f312 (end+1); f15..29 đã sửa false sau kiểm f14/f30=half",Hoa,2026-12-07,68483fe04394
+B,B4,g01-c3,all,pass,EVENT_DURATION-61211d4d34,Đã loại bỏ false positive event 15f ở f15..29; không sót/thừa event ở exports/after,Hoa,2026-12-07,68483fe04394
+B,B5,g01-c3,all,pass,,Checked on exports/after (g01-c3): overlap / save state — 0 issues,Hoa,2026-12-07,68483fe04394
+B,B6,g01-c3,all,pass,,Checked on exports/after (g01-c3): unknown / partial / outside handling — 0 issues,Hoa,2026-12-07,68483fe04394
+B,B7,g01-c3,all,pass,,Checked on exports/after (g01-c3): events consistent with export + version — 0 issues,Hoa,2026-12-07,68483fe04394
+A,A6,g01-c3r,all,pass,,"face_uid=g01-c3r-drv, group=1, 50/50 điểm visible; 0 flag",Hoa,2026-12-07,68483fe04394
+A,A7,g01-c3r,all,pass,,"Tâm face box (340.4,387.1) cách điểm chỉ định (343,394) = 7.4px; 0 cờ Bonus A",Hoa,2026-12-07,68483fe04394
+A,A8,g01-c3r,all,pass,,Checked on exports/after (g01-c3r): correct driver + data permission — 0 issues,Hoa,2026-12-07,68483fe04394

@@ -1,0 +1,320 @@
+{
+  "bonus_a_geometry": {
+    "extension": "bonus_a_geometry",
+    "cases_total": 16,
+    "tp": 8,
+    "fp": 0,
+    "fn": 0,
+    "tn": 8,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "elapsed_ms": 5.535,
+    "cases": [
+      {
+        "case_id": "geo_valid_open",
+        "category": "valid_hard_case",
+        "expected_flag": false,
+        "observed_flags": 0,
+        "rules_emitted": [],
+        "outcome": "TN"
+      },
+      {
+        "case_id": "geo_valid_closed_eyes_T06",
+        "category": "valid_hard_case",
+        "expected_flag": false,
+        "observed_flags": 0,
+        "rules_emitted": [],
+        "outcome": "TN"
+      },
+      {
+        "case_id": "geo_valid_closed_lips_T06",
+        "category": "valid_hard_case",
+        "expected_flag": false,
+        "observed_flags": 0,
+        "rules_emitted": [],
+        "outcome": "TN"
+      },
+      {
+        "case_id": "geo_valid_closed_both",
+        "category": "valid_hard_case",
+        "expected_flag": false,
+        "observed_flags": 0,
+        "rules_emitted": [],
+        "outcome": "TN"
+      },
+      {
+        "case_id": "geo_valid_masked_T05",
+        "category": "valid_hard_case",
+        "expected_flag": false,
+        "observed_flags": 0,
+        "rules_emitted": [],
+        "outcome": "TN"
+      },
+      {
+        "case_id": "geo_valid_scale_0.5x",
+        "category": "valid_hard_case",
+        "expected_flag": false,
+        "observed_flags": 0,
+        "rules_emitted": [],
+        "outcome": "TN"
+      },
+      {
+        "case_id": "geo_valid_scale_3.0x",
+        "category": "valid_hard_case",
+        "expected_flag": false,
+        "observed_flags": 0,
+        "rules_emitted": [],
+        "outcome": "TN"
+      },
+      {
+        "case_id": "geo_valid_roll_20deg",
+        "category": "valid_hard_case",
+        "expected_flag": false,
+        "observed_flags": 0,
+        "rules_emitted": [],
+        "outcome": "TN"
+      },
+      {
+        "case_id": "geo_err_eye_crossing_T07",
+        "category": "self_intersect",
+        "expected_flag": true,
+        "observed_flags": 1,
+        "rules_emitted": [
+          "X_GEO_SELF_INTERSECT"
+        ],
+        "outcome": "TP"
+      },
+      {
+        "case_id": "geo_err_lip_crossing_T07",
+        "category": "self_intersect",
+        "expected_flag": true,
+        "observed_flags": 1,
+        "rules_emitted": [
+          "X_GEO_SELF_INTERSECT"
+        ],
+        "outcome": "TP"
+      },
+      {
+        "case_id": "geo_err_collinear_eye_id_swap",
+        "category": "id_order",
+        "expected_flag": true,
+        "observed_flags": 1,
+        "rules_emitted": [
+          "X_GEO_ID_ORDER"
+        ],
+        "outcome": "TP"
+      },
+      {
+        "case_id": "geo_err_reversed_brow",
+        "category": "id_order",
+        "expected_flag": true,
+        "observed_flags": 1,
+        "rules_emitted": [
+          "X_GEO_ID_ORDER"
+        ],
+        "outcome": "TP"
+      },
+      {
+        "case_id": "geo_err_reversed_nose",
+        "category": "id_order",
+        "expected_flag": true,
+        "observed_flags": 1,
+        "rules_emitted": [
+          "X_GEO_ID_ORDER"
+        ],
+        "outcome": "TP"
+      },
+      {
+        "case_id": "geo_err_lr_eye_swap",
+        "category": "lr_swap",
+        "expected_flag": true,
+        "observed_flags": 1,
+        "rules_emitted": [
+          "X_GEO_ID_ORDER"
+        ],
+        "outcome": "TP"
+      },
+      {
+        "case_id": "geo_err_inner_outside_outer_T08",
+        "category": "lip_contain",
+        "expected_flag": true,
+        "observed_flags": 1,
+        "rules_emitted": [
+          "X_GEO_INNER_OUTSIDE_OUTER"
+        ],
+        "outcome": "TP"
+      },
+      {
+        "case_id": "geo_err_inner_outside_flat_lip_T08",
+        "category": "lip_contain",
+        "expected_flag": true,
+        "observed_flags": 1,
+        "rules_emitted": [
+          "X_GEO_INNER_OUTSIDE_OUTER"
+        ],
+        "outcome": "TP"
+      }
+    ]
+  },
+  "bonus_c_eye_signal": {
+    "extension": "bonus_c_eye_signal",
+    "cases_total": 13,
+    "tp": 6,
+    "fp": 0,
+    "fn": 0,
+    "tn": 7,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "elapsed_ms": 0.745,
+    "cases": [
+      {
+        "case_id": "eye_valid_open_ear",
+        "category": "valid_ear",
+        "expected_flag": false,
+        "observed_flags": 0,
+        "rules_emitted": [],
+        "outcome": "TN"
+      },
+      {
+        "case_id": "eye_valid_closed_ear",
+        "category": "valid_ear",
+        "expected_flag": false,
+        "observed_flags": 0,
+        "rules_emitted": [],
+        "outcome": "TN"
+      },
+      {
+        "case_id": "eye_valid_half_grayzone",
+        "category": "valid_ear",
+        "expected_flag": false,
+        "observed_flags": 0,
+        "rules_emitted": [],
+        "outcome": "TN"
+      },
+      {
+        "case_id": "eye_valid_occluded_skip_T18",
+        "category": "valid_T18",
+        "expected_flag": false,
+        "observed_flags": 0,
+        "rules_emitted": [],
+        "outcome": "TN"
+      },
+      {
+        "case_id": "eye_valid_degenerate_corner_skip_T18",
+        "category": "valid_T18",
+        "expected_flag": false,
+        "observed_flags": 0,
+        "rules_emitted": [],
+        "outcome": "TN"
+      },
+      {
+        "case_id": "eye_valid_coverage_85pct",
+        "category": "valid_perclos",
+        "expected_flag": false,
+        "observed_flags": 0,
+        "rules_emitted": [],
+        "outcome": "TN"
+      },
+      {
+        "case_id": "eye_valid_short_blink_no_event",
+        "category": "valid_perclos",
+        "expected_flag": false,
+        "observed_flags": 0,
+        "rules_emitted": [],
+        "outcome": "TN"
+      },
+      {
+        "case_id": "eye_err_open_ear_labeled_closed",
+        "category": "ear_mismatch",
+        "expected_flag": true,
+        "observed_flags": 2,
+        "rules_emitted": [
+          "X_EYE_EAR_MISMATCH"
+        ],
+        "outcome": "TP"
+      },
+      {
+        "case_id": "eye_err_closed_ear_labeled_open",
+        "category": "ear_mismatch",
+        "expected_flag": true,
+        "observed_flags": 2,
+        "rules_emitted": [
+          "X_EYE_EAR_MISMATCH"
+        ],
+        "outcome": "TP"
+      },
+      {
+        "case_id": "eye_err_low_coverage_75pct_T19",
+        "category": "perclos_coverage",
+        "expected_flag": true,
+        "observed_flags": 1,
+        "rules_emitted": [
+          "X_EYE_PERCLOS_INSUFFICIENT"
+        ],
+        "outcome": "TP"
+      },
+      {
+        "case_id": "eye_err_low_coverage_outside_T19",
+        "category": "perclos_coverage",
+        "expected_flag": true,
+        "observed_flags": 1,
+        "rules_emitted": [
+          "X_EYE_PERCLOS_INSUFFICIENT"
+        ],
+        "outcome": "TP"
+      },
+      {
+        "case_id": "eye_err_high_perclos_missing_event",
+        "category": "perclos_conflict",
+        "expected_flag": true,
+        "observed_flags": 1,
+        "rules_emitted": [
+          "X_EYE_PERCLOS_CONFLICT"
+        ],
+        "outcome": "TP"
+      },
+      {
+        "case_id": "eye_err_confirmed_event_zero_closed",
+        "category": "perclos_conflict",
+        "expected_flag": true,
+        "observed_flags": 1,
+        "rules_emitted": [
+          "X_EYE_PERCLOS_CONFLICT"
+        ],
+        "outcome": "TP"
+      }
+    ]
+  },
+  "repository_datasets": {
+    "fixtures_public_clean": {
+      "geometry_flags": 0,
+      "geometry_rules": [],
+      "eye_signal_flags": 0,
+      "eye_signal_rules": [],
+      "eye_signal_details": []
+    },
+    "fixtures_public_corrupt": {
+      "geometry_flags": 0,
+      "geometry_rules": [],
+      "eye_signal_flags": 0,
+      "eye_signal_rules": [],
+      "eye_signal_details": []
+    },
+    "demo_offline_before": {
+      "geometry_flags": 0,
+      "geometry_rules": [],
+      "eye_signal_flags": 0,
+      "eye_signal_rules": [],
+      "eye_signal_details": []
+    },
+    "demo_offline_after": {
+      "geometry_flags": 0,
+      "geometry_rules": [],
+      "eye_signal_flags": 0,
+      "eye_signal_rules": [],
+      "eye_signal_details": []
+    }
+  }
+}
